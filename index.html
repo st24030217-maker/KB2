@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>KB HUATES | App</title>
+
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="apple-touch-icon" href="KBHUATES.png" />
+    <link rel="manifest" href="manifest.json" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap");
+
+      body {
+        font-family: "Outfit", sans-serif;
+        background-color: #0a0a0a;
+        color: #ffffff;
+        -webkit-tap-highlight-color: transparent;
+        overflow-x: hidden;
+      }
+
+      /* Pantalla de Carga */
+      #loading-screen {
+        position: fixed;
+        inset: 0;
+        background: #000;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition:
+          opacity 0.8s ease,
+          visibility 0.8s;
+      }
+      .loader-logo {
+        width: 120px;
+        height: 120px;
+        border-radius: 30px;
+        animation: pulse-logo 2s infinite ease-in-out;
+      }
+      @keyframes pulse-logo {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+          filter: drop-shadow(0 0 0px #f97316);
+        }
+        50% {
+          transform: scale(1.1);
+          opacity: 0.8;
+          filter: drop-shadow(0 0 20px #f97316);
+        }
+      }
+
+      /* Estilos de Tarjetas */
+      .card-jalapeno {
+        border: 3px solid #22c55e;
+        box-shadow: 4px 4px 0px #22c55e;
+        background: #1a1a1a;
+      }
+      .card-queso {
+        border: 3px solid #f97316;
+        box-shadow: 4px 4px 0px #f97316;
+        background: #1a1a1a;
+      }
+      .card-takis {
+        border: 3px solid #a855f7;
+        box-shadow: 4px 4px 0px #a855f7;
+        background: #1a1a1a;
+      }
+      .transfer-card {
+        border: 2px dashed #444;
+        background: linear-gradient(145deg, #111, #1a1a1a);
+      }
+      .footer-blur {
+        background: rgba(10, 10, 10, 0.9);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid #333;
+      }
+
+      .mute-btn {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 100;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(8px);
+        border: 2px solid #ffffff33;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+      }
+    </style>
+  </head>
+  <body class="pb-52">
+    <div id="loading-screen">
+      <img src="KBHUATES.png" class="loader-logo mb-6" alt="KB Logo" />
+      <h2
+        class="text-xl font-black italic tracking-widest animate-pulse text-orange-500"
+      >
+        KB HUATES
+      </h2>
+      <div class="mt-4 w-48 h-1 bg-gray-800 rounded-full overflow-hidden">
+        <div
+          id="progress-bar"
+          class="h-full bg-orange-500 w-0 transition-all duration-300"
+        ></div>
+      </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+      <source src="musica.mp3" type="audio/mpeg" />
+    </audio>
+
+    <button class="mute-btn" id="muteBtn">🔊</button>
+
+    <header class="p-6 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <div
+          class="w-14 h-14 rounded-2xl border-2 border-orange-500 overflow-hidden bg-white"
+        >
+          <img src="KBHUATES.png" alt="KB" class="w-full h-full object-cover" />
+        </div>
+        <div>
+          <h1
+            class="text-2xl font-black italic tracking-tighter text-white uppercase leading-none"
+          >
+            KB HUATES
+          </h1>
+          <span
+            class="text-[9px] font-bold bg-orange-500 text-black px-2 py-0.5 rounded-full uppercase"
+            >Ya se la saben 🥜</span
+          >
+        </div>
+      </div>
+      <div class="text-right">
+        <div class="flex items-center gap-1.5 justify-end">
+          <div
+            class="w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_8px_#22c55e]"
+          ></div>
+          <span
+            class="text-[10px] font-black text-white uppercase tracking-widest"
+            >Live</span
+          >
+        </div>
+        <p class="text-[8px] font-bold text-gray-500 uppercase mt-0.5">
+          Estatus
+        </p>
+      </div>
+    </header>
+
+    <main class="px-5 space-y-5">
+      <h2 class="text-lg font-black uppercase text-gray-400 italic">
+        Tus Munchies:
+      </h2>
+
+      <div class="card-jalapeno p-4 rounded-2xl flex items-center gap-4">
+        <div class="text-4xl">🌶️</div>
+        <div class="flex-grow">
+          <h3 class="font-black text-xl uppercase leading-none">Jalapeño</h3>
+          <p class="text-green-500 font-bold mt-1 text-sm">$13.00</p>
+        </div>
+        <div
+          class="flex items-center gap-3 bg-[#111] p-1 rounded-xl border border-[#333]"
+        >
+          <button
+            onclick="changeQty('jalapeno', -1, 13)"
+            class="w-8 h-8 font-black text-xl"
+          >
+            -
+          </button>
+          <span id="qty-jalapeno" class="font-black text-xl w-6 text-center"
+            >0</span
+          >
+          <button
+            onclick="changeQty('jalapeno', 1, 13)"
+            class="w-8 h-8 font-black text-xl bg-green-500 text-black rounded-lg"
+          >
+            +
+          </button>
+        </div>
+      </div>
+
+      <div class="card-queso p-4 rounded-2xl flex items-center gap-4">
+        <div class="text-4xl">🧀</div>
+        <div class="flex-grow">
+          <h3 class="font-black text-xl uppercase leading-none">Queso</h3>
+          <p class="text-orange-500 font-bold mt-1 text-sm">$13.00</p>
+        </div>
+        <div
+          class="flex items-center gap-3 bg-[#111] p-1 rounded-xl border border-[#333]"
+        >
+          <button
+            onclick="changeQty('queso', -1, 13)"
+            class="w-8 h-8 font-black text-xl"
+          >
+            -
+          </button>
+          <span id="qty-queso" class="font-black text-xl w-6 text-center"
+            >0</span
+          >
+          <button
+            onclick="changeQty('queso', 1, 13)"
+            class="w-8 h-8 font-black text-xl bg-orange-500 text-black rounded-lg"
+          >
+            +
+          </button>
+        </div>
+      </div>
+
+      <div class="card-takis p-4 rounded-2xl flex items-center gap-4">
+        <div class="text-4xl">⚡</div>
+        <div class="flex-grow">
+          <h3 class="font-black text-xl uppercase italic">Takis</h3>
+          <p class="text-purple-500 font-bold mt-1 text-sm">$13.00</p>
+        </div>
+        <div
+          class="flex items-center gap-3 bg-[#111] p-1 rounded-xl border border-[#333]"
+        >
+          <button
+            onclick="changeQty('takis', -1, 13)"
+            class="w-8 h-8 font-black text-xl"
+          >
+            -
+          </button>
+          <span id="qty-takis" class="font-black text-xl w-6 text-center"
+            >0</span
+          >
+          <button
+            onclick="changeQty('takis', 1, 13)"
+            class="w-8 h-8 font-black text-xl bg-purple-500 text-white rounded-lg"
+          >
+            +
+          </button>
+        </div>
+      </div>
+
+      <textarea
+        id="location"
+        placeholder="📍 ¿Dónde te los llevo?"
+        class="w-full p-4 rounded-2xl font-bold h-20 bg-[#1a1a1a] border-2 border-[#444] text-white outline-none"
+      ></textarea>
+
+      <div class="transfer-card p-5 rounded-3xl">
+        <p class="text-[9px] text-gray-500 font-bold uppercase mb-1">
+          CLABE Interbancaria
+        </p>
+        <div class="flex justify-between items-center">
+          <p class="font-black text-white tracking-widest text-sm">
+            1234 5678 9012 3456 78
+          </p>
+          <button
+            onclick="copyClabe()"
+            class="bg-blue-600 text-white text-[9px] font-black px-3 py-1.5 rounded-lg active:scale-90"
+          >
+            COPIAR
+          </button>
+        </div>
+      </div>
+
+      <div class="py-10 text-center opacity-20">
+        <p class="text-[9px] font-bold uppercase tracking-[0.3em] mb-1">
+          Diseñado por
+        </p>
+        <p class="text-xs font-black italic uppercase">
+          Salinas Serrano Sebastian Gael
+        </p>
+      </div>
+    </main>
+
+    <footer class="fixed bottom-0 left-0 w-full p-6 footer-blur z-50">
+      <div class="flex justify-between items-end mb-4">
+        <div>
+          <p class="text-[10px] font-black uppercase text-gray-500">Subtotal</p>
+          <span id="total-price" class="text-4xl font-black text-white"
+            >$0.00</span
+          >
+        </div>
+        <span
+          id="total-items"
+          class="text-[10px] font-black bg-white text-black px-3 py-1 rounded-full uppercase mb-2"
+          >0 BOLSAS</span
+        >
+      </div>
+      <button
+        onclick="sendOrder()"
+        class="w-full bg-orange-500 py-4 rounded-2xl text-black text-xl font-black uppercase active:translate-y-1 transition-all shadow-lg shadow-orange-500/30"
+      >
+        Enviar Pedido 🚀
+      </button>
+    </footer>
+
+    <script>
+      // CONTROL DEL LOADING
+      window.addEventListener("load", () => {
+        const bar = document.getElementById("progress-bar");
+        bar.style.width = "100%"; // Llena la barra
+
+        setTimeout(() => {
+          const screen = document.getElementById("loading-screen");
+          screen.style.opacity = "0";
+          setTimeout(() => {
+            screen.style.visibility = "hidden";
+          }, 800);
+        }, 2000);
+      });
+
+      const cart = { jalapeno: 0, queso: 0, takis: 0 };
+      let total = 0;
+      let musicStarted = false;
+      const audio = document.getElementById("bgMusic");
+      const muteBtn = document.getElementById("muteBtn");
+
+      function startMusic() {
+        if (!musicStarted && !audio.muted) {
+          audio.volume = 0.2;
+          audio.play().catch(() => {});
+          musicStarted = true;
+        }
+      }
+      document.addEventListener("click", startMusic);
+      document.addEventListener("touchstart", startMusic);
+
+      muteBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        audio.muted = !audio.muted;
+        muteBtn.innerText = audio.muted ? "🔇" : "🔊";
+        if (!audio.muted) audio.play();
+      });
+
+      function changeQty(flavor, delta, price) {
+        if (cart[flavor] + delta >= 0) {
+          cart[flavor] += delta;
+          total += delta * price;
+          document.getElementById(`qty-${flavor}`).innerText = cart[flavor];
+          document.getElementById("total-price").innerText =
+            `$${total.toFixed(2)}`;
+          document.getElementById("total-items").innerText =
+            `${cart.jalapeno + cart.queso + cart.takis} BOLSAS`;
+        }
+      }
+
+      function copyClabe() {
+        navigator.clipboard.writeText("123456789012345678");
+        alert("✅ CLABE copiada");
+      }
+
+      function sendOrder() {
+        const loc = document.getElementById("location").value;
+        if (total === 0 || !loc) return alert("¡Completa tu pedido!");
+
+        let msg = `🚀 *ORDEN KB HUATES*\n`;
+        msg += `--------------------------\n`;
+        if (cart.jalapeno > 0) msg += `🟢 Jalapeño: ${cart.jalapeno}\n`;
+        if (cart.queso > 0) msg += `🟠 Queso: ${cart.queso}\n`;
+        if (cart.takis > 0) msg += `🟣 Takis: ${cart.takis}\n`;
+        msg += `--------------------------\n`;
+        msg += `💰 *Total: $${total.toFixed(2)}*\n`;
+        msg += `📍 *Lugar:* ${loc}`;
+
+        const phoneNumber = "528719164677";
+        const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(msg)}`;
+
+        window.open(whatsappUrl, "_blank");
+      }
+
+      // Registro del Service Worker para que sea instalable
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("./sw.js")
+            .catch((err) => console.log(err));
+        });
+      }
+    </script>
+  </body>
+</html>
